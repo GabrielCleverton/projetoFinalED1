@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.layout.StackPane?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" alignment="TOP_CENTER" spacing="10.0"
+      fx:controller="org.example.demo2.BatalhaNavalController"
+      prefHeight="550.0" prefWidth="400.0">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label text="⚓ BATALHA NAVAL FX ⚓">
+        <font>
+            <Font name="System Bold" size="18.0" />
+        </font>
+    </Label>
+
+    <Label fx:id="lblRounds" text="" style="-fx-font-weight: bold; -fx-text-fill: #333;" />
+
+    <Label fx:id="lblMessage" text="Pressione 'Iniciar Jogo' para começar!" wrapText="true"
+           style="-fx-font-style: italic;" />
+
+    <HBox alignment="CENTER" spacing="10.0">
+        <Button fx:id="btnStartGame" text="Iniciar Novo Jogo" style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 8 15;" />
+        <Button fx:id="btnViewScores" text="Ver Ranking" style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 8 15;" />
+    </HBox>
+
+    <fx:define>
+        <ToggleGroup fx:id="orientationGroup" />
+    </fx:define>
+
+    <HBox fx:id="hboxOrientation" alignment="CENTER" spacing="15.0" visible="false">
+        <Label text="Orientação do Próximo Navio:" />
+        <RadioButton fx:id="radioVertical" text="Vertical" selected="true" toggleGroup="$orientationGroup" />
+        <RadioButton fx:id="radioHorizontal" text="Horizontal" toggleGroup="$orientationGroup" />
+    </HBox>
+
+    <Label fx:id="lblTabuleiroTitle" text="TABULEIRO DE JOGO" visible="false">
+        <font>
+            <Font size="14.0" />
+        </font>
+    </Label>
+
+    <StackPane alignment="CENTER" prefHeight="280.0" prefWidth="280.0">
+
+        <GridPane fx:id="gridPlayer1Own"
+                  alignment="CENTER"
+                  visible="false"
+                  hgap="5" vgap="5"
+                  style="-fx-border-color: #333; -fx-border-width: 1; -fx-background-color: #444; -fx-padding: 5;">
+        </GridPane>
+
+        <GridPane fx:id="gridPlayer2Own"
+                  alignment="CENTER"
+                  visible="false"
+                  hgap="5" vgap="5"
+                  style="-fx-border-color: #333; -fx-border-width: 1; -fx-background-color: #444; -fx-padding: 5;">
+        </GridPane>
+
+    </StackPane>
+
+    <HBox alignment="CENTER">
+        <Button fx:id="btnUndo" text="Desfazer Jogada" />
+    </HBox>
+
+</VBox>
